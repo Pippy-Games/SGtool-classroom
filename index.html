@@ -205,6 +205,17 @@
     background:#fff;
   }
 
+  /* ---------- 演示面板（视频版） ---------- */
+  .demo.screenshot video{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 12px 28px -12px rgba(0,0,0,.6);
+    background:#000;
+  }
+
   /* ---------- 更多工具预告 ---------- */
   .more{
     position:relative;overflow:hidden;
@@ -353,9 +364,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
         下载 随机点名 1.2
       </a>
-      <a class="btn btn-ghost" href="./排座位工具1.1.zip" download="排座位工具1.1.zip">
+      <a class="btn btn-ghost" href="./排座位工具.zip" download="排座位工具.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-        下载 排座位工具 1.1
+        下载 排座位工具
       </a>
     </div>
 
@@ -426,21 +437,24 @@
       </ul>
 
       <div class="dl-row">
-        <a class="btn btn-primary" href="./排座位工具1.1.zip" download="排座位工具1.1.zip">
+        <a class="btn btn-primary" href="./排座位工具.zip" download="排座位工具.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-          下载 排座位工具1.1.zip
+          下载 排座位工具.zip
         </a>
         <span class="file-meta">ZIP 压缩包 · 解压即用</span>
       </div>
     </div>
 
-    <!-- 演示面板：真实截图 -->
+    <!-- 演示面板：操作视频 -->
     <div class="demo screenshot">
       <div class="top">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="title">排座位工具 v1.1 · 真实界面</span>
+        <span class="title">排座位工具 v1.1 · 操作演示</span>
       </div>
-      <img src="./排座位界面.png" alt="排座位工具 1.1 界面截图" loading="lazy">
+      <video controls preload="metadata" playsinline poster="./排座位界面.png">
+        <source src="./工具介绍.mp4" type="video/mp4">
+        你的浏览器不支持视频播放，可 <a href="./工具介绍.mp4">点此下载视频</a>。
+      </video>
     </div>
   </article>
 
@@ -471,7 +485,7 @@
     <div class="step">
       <div class="n">1</div>
       <h4>下载压缩包</h4>
-      <p>在上方点击对应工具的下载按钮，得到 <b>随机点名1.2.zip</b> 或 <b>排座位工具1.1.zip</b>。</p>
+      <p>在上方点击对应工具的下载按钮，得到 <b>随机点名1.2.zip</b> 或 <b>排座位工具.zip</b>。</p>
     </div>
     <div class="step">
       <div class="n">2</div>

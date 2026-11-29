@@ -206,7 +206,8 @@
   }
 
   /* ---------- 演示面板（视频版） ---------- */
-  .demo.screenshot video{
+  .video-box{position:relative}
+  .video-box video{
     width:100%;
     height:auto;
     display:block;
@@ -214,6 +215,10 @@
     border:1px solid rgba(255,255,255,.12);
     box-shadow:0 12px 28px -12px rgba(0,0,0,.6);
     background:#000;
+  }
+  .video-tip{
+    position:absolute;left:0;right:0;bottom:12px;text-align:center;
+    font-size:12px;color:rgba(255,255,255,.6);pointer-events:none;
   }
 
   /* ---------- 更多工具预告 ---------- */
@@ -364,9 +369,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
         下载 随机点名 1.2
       </a>
-      <a class="btn btn-ghost" href="./排座位工具.zip" download="排座位工具.zip">
+      <a class="btn btn-ghost" href="./排座位工具2.0.zip" download="排座位工具2.0.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-        下载 排座位工具
+        下载 排座位工具 2.0
       </a>
     </div>
 
@@ -420,7 +425,7 @@
     <div>
       <div class="tool-head">
         <h2>排座位工具</h2>
-        <span class="ver green">v1.1</span>
+        <span class="ver green">v2.0</span>
       </div>
       <p class="sub">换座位不用再拿纸笔反复涂改，几十秒生成一张新座位表。</p>
 
@@ -437,9 +442,9 @@
       </ul>
 
       <div class="dl-row">
-        <a class="btn btn-primary" href="./排座位工具.zip" download="排座位工具.zip">
+        <a class="btn btn-primary" href="./排座位工具2.0.zip" download="排座位工具2.0.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-          下载 排座位工具.zip
+          下载 排座位工具2.0.zip
         </a>
         <span class="file-meta">ZIP 压缩包 · 解压即用</span>
       </div>
@@ -449,12 +454,15 @@
     <div class="demo screenshot">
       <div class="top">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="title">排座位工具 v1.1 · 操作演示</span>
+        <span class="title">排座位工具 v2.0 · 操作演示</span>
       </div>
-      <video controls preload="metadata" playsinline poster="./排座位界面.png">
-        <source src="./工具介绍.mp4" type="video/mp4">
-        你的浏览器不支持视频播放，可 <a href="./工具介绍.mp4">点此下载视频</a>。
-      </video>
+      <div class="video-box">
+        <video controls preload="metadata" playsinline poster="./排座位界面.png" id="seatVideo">
+          <source src="./工具介绍.mp4" type="video/mp4">
+          你的浏览器不支持视频播放，可 <a href="./工具介绍.mp4">点此下载视频</a>。
+        </video>
+        <p class="video-tip" id="videoTip">正在加载演示视频…</p>
+      </div>
     </div>
   </article>
 
@@ -485,7 +493,7 @@
     <div class="step">
       <div class="n">1</div>
       <h4>下载压缩包</h4>
-      <p>在上方点击对应工具的下载按钮，得到 <b>随机点名1.2.zip</b> 或 <b>排座位工具.zip</b>。</p>
+      <p>在上方点击对应工具的下载按钮，得到 <b>随机点名1.2.zip</b> 或 <b>排座位工具2.0.zip</b>。</p>
     </div>
     <div class="step">
       <div class="n">2</div>
@@ -505,7 +513,7 @@
 <footer>
   <img class="flogo" src="./TB.png" alt="生光" onerror="this.style.display='none'">
   <p><b>生光教师工具箱</b> · 持续更新中</p>
-  <p class="tagline">随机点名 1.2 &amp; 排座位工具 1.1 已上线，更多工具敬请期待</p>
+  <p class="tagline">随机点名 1.2 &amp; 排座位工具 2.0 已上线，更多工具敬请期待</p>
   <p style="margin-top:6px">完全免费，欢迎分享给身边的同事 · <span id="year"></span></p>
 </footer>
 
@@ -527,6 +535,20 @@
       });
     }, { threshold: 0.14 });
     els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* 视频加载提示 */
+  (function () {
+    var v = document.getElementById('seatVideo');
+    var tip = document.getElementById('videoTip');
+    if (!v || !tip) return;
+    v.addEventListener('loadeddata', function () {
+      tip.style.display = 'none';
+    });
+    v.addEventListener('error', function () {
+      tip.textContent = '视频加载失败：请确认 工具介绍.mp4 与网页在同一文件夹';
+      tip.style.color = '#ffb4b4';
+    });
   })();
 
   /* 年份 */

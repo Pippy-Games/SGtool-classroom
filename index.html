@@ -2,9 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生光教师工具箱 · 让课堂琐事一键搞定</title>
 <meta name="description" content="生光教师工具箱，为老师准备的课堂小工具合集：随机点名、自动排座位已上线，更多工具持续更新中。免费下载，解压即用。">
+<meta property="og:title" content="生光教师工具箱 · 让课堂琐事一键搞定">
+<meta property="og:description" content="随机点名、自动排座位已上线，免费下载，解压即用。">
+<meta property="og:image" content="./排座位界面.png">
+<meta property="og:type" content="website">
 <link rel="icon" href="./TB.png">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -204,6 +209,10 @@
     box-shadow:0 12px 28px -12px rgba(0,0,0,.6);
     background:#fff;
   }
+  .demo.screenshot img.shot-small{
+    max-width:380px;
+    margin:0 auto;
+  }
 
   /* ---------- 演示面板（视频版） ---------- */
   .video-box{position:relative}
@@ -305,9 +314,13 @@
   @media (max-width:560px){
     .nav{padding:10px 14px;gap:8px}
     .nav .links{gap:0}
-    .nav .links a{padding:7px 9px;font-size:12.5px}
+    .nav .links a{padding:7px 8px;font-size:12.5px}
+    .nav .links a:nth-child(3),
+    .nav .links a:nth-child(4){display:none}
+    .nav .brand{font-size:15px}
     .nav .brand small{display:none}
-    .tool{border-radius:22px;padding:24px 18px}
+    .wrap{padding:16px 14px 36px}
+    .tool{border-radius:22px;padding:22px 16px}
     .btn{width:100%;justify-content:center}
     .dl-row{gap:10px}
     .pain{padding:8px 18px 8px 11px;gap:9px}
@@ -416,7 +429,7 @@
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
         <span class="title">随机点名 v1.2 · 真实界面</span>
       </div>
-      <img src="./随机点名界面.png" alt="随机点名 1.2 界面截图" loading="lazy">
+      <img class="shot-small" src="./随机点名界面.png" alt="随机点名 1.2 界面截图" loading="lazy">
     </div>
   </article>
 
@@ -435,9 +448,12 @@
         <li><b>同桌设置</b>：可让相邻两组同桌，或全部独立，灵活控制。</li>
         <li><b>讲台边飞机位</b>：可设置讲台两侧的特殊座位数量。</li>
         <li><b>学生名单</b>：支持导入、清空、示例，可随机打乱名单顺序。</li>
-        <li><b>智能排座（推荐）</b>：一键按规则自动生成座位表。</li>
+        <li><b>智能排座（推荐）</b>：勾选爱讲话、近视、单独坐等条件，自动分开、优先前排、安排角落。</li>
         <li><b>按名单顺序排座</b>：按导入顺序依次落座。</li>
-        <li><b>导出 A4 横图 / 导出文本</b>：座位表可打印、可存档。</li>
+        <li><b>拖动换座</b>：拖动两个座位交换，右键可加备注、标颜色、锁定。</li>
+        <li><b>搜索定位</b>：输入姓名回车即可定位并高亮。</li>
+        <li><b>导出 A4 图片 / Excel / 文本</b>：打印、存档、发微信都行。</li>
+        <li><b>自动保存</b>：编辑过程自动保存，意外关闭也能恢复。</li>
         <li><b>实时统计</b>：总座位数、已用/空余座位一目了然。</li>
       </ul>
 
@@ -480,7 +496,7 @@
       <span>作业登记 <i>规划中</i></span>
       <span>课堂评价 <i>规划中</i></span>
     </div>
-    <p class="more-hint">有想要的功能？欢迎在仓库里 <b>提 Issue</b> 告诉我们。</p>
+    <p class="more-hint">有想要的功能？欢迎把想法<b>告诉我们</b>。</p>
   </section>
 
   <!-- 使用说明 -->
@@ -519,7 +535,6 @@
 
 <script>
   /* 滚动淡入 */
-  document.documentElement.classList.add('js');
   (function () {
     var els = document.querySelectorAll('[data-anim]');
     if (!('IntersectionObserver' in window)) {
@@ -542,9 +557,10 @@
     var v = document.getElementById('seatVideo');
     var tip = document.getElementById('videoTip');
     if (!v || !tip) return;
-    v.addEventListener('loadeddata', function () {
-      tip.style.display = 'none';
-    });
+    function hideTip() { tip.style.display = 'none'; }
+    v.addEventListener('loadedmetadata', hideTip);
+    v.addEventListener('canplay', hideTip);
+    if (v.readyState >= 1) hideTip();
     v.addEventListener('error', function () {
       tip.textContent = '视频加载失败：请确认 工具介绍.mp4 与网页在同一文件夹';
       tip.style.color = '#ffb4b4';
